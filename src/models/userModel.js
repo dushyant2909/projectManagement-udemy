@@ -61,4 +61,13 @@ const userSchema = new mongoose.Schema(
   },
 );
 
+// Pre-hook to hash password
+userSchema.pre("save", async function (next) {
+  if (!this.isModified("password")) return next();
+
+  // Must use await else will not hash pwd
+  this.password = await bcrypt.hash(this.password, 10);
+  next();
+});
+
 export const User = mongoose.model("User", userSchema);
