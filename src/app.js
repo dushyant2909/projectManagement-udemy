@@ -47,4 +47,8 @@ app.use(
   }),
 );
 
+import healthCheckRoute from "./routes/healthCheckRoute.js";
+
+app.use("/api/v1/healthCheck", healthCheckRoute);
+
 export default app;
